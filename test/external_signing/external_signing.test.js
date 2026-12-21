@@ -185,6 +185,19 @@ describe('External Signing Keys configuration', () => {
     });
   });
 
+  it('requires kid to be a string when one is set', () => {
+    const key = new RSA();
+    key.alg = 'RS256';
+    key.kid = 123;
+
+    expect(() => {
+      new Provider('http://localhost', {
+        features: { externalSigningSupport: { enabled: true, ack: 'experimental-01' } },
+        jwks: { keys: [key] },
+      });
+    }).to.throw('jwks.keys[0].kid configuration must be a non-empty string');
+  });
+
   it('publishes the public key and advertises only its alg', async () => {
     const key = new RSA();
     key.alg = 'RS256';
