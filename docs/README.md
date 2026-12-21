@@ -427,6 +427,7 @@ location / {
   - [devInteractions ❗](#featuresdevinteractions)
   - [dPoP](#featuresdpop)
   - [encryption](#featuresencryption)
+  - [externalSigningSupport (e.g. KMS)](#featuresexternalsigningsupport)
   - [fapi](#featuresfapi)
   - [introspection](#featuresintrospection)
   - [jwtIntrospection](#featuresjwtintrospection)
@@ -1087,6 +1088,21 @@ Enables encryption features such as receiving encrypted UserInfo responses, encr
 _**default value**_:
 ```js
 {
+  enabled: false
+}
+```
+
+### features.externalSigningSupport
+
+External Signing Support  
+
+Enables the use of the exported `ExternalSigningKey` class instances in place of a Private JWK in the `jwks.keys` configuration array. This allows Digital Signature Algorithm (such as PS256, ES256, or others) signatures to be produced externally, for example via a KMS service or an HSM. This is an experimental feature, backported from oidc-provider v9.  
+
+
+_**default value**_:
+```js
+{
+  ack: undefined,
   enabled: false
 }
 ```
